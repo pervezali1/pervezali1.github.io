@@ -46,6 +46,7 @@
 <link rel="stylesheet" href="styles.css">
 <script src="script.js" defer></script>
 <script src="demo.js" defer></script>
+<script src="pubviz.js" defer></script>
 </head>
 
 <body>
@@ -258,6 +259,30 @@
                 </div>
               </details>
             </div>
+            <!-- Animation drawn by pubviz.js (scene "nrald"). To remove it, delete this figure. -->
+            <figure class="pubviz" data-pubviz="nrald" hidden>
+              <div class="pubviz-grid pubviz-grid--three">
+                <div class="pubviz-cell">
+                  <p class="demo-label">Reversible <span><i>J</i> = 0</span></p>
+                  <canvas class="pubviz-canvas" data-pv="rev" role="img" aria-label="Walkers of the reversible projected anchored Langevin algorithm spreading from one boundary point of a ball, seen in the first two coordinates over the shaded target density."></canvas>
+                </div>
+                <div class="pubviz-cell">
+                  <p class="demo-label demo-label--nonrev">NRALD <span><i>s</i> = 16</span></p>
+                  <canvas class="pubviz-canvas" data-pv="nonrev" role="img" aria-label="Walkers of NRALD with circulation strength 16, started from the same boundary point with the same random numbers; they swirl as they spread and fill the target sooner."></canvas>
+                </div>
+                <div class="pubviz-cell pubviz-cell--wide">
+                  <p class="demo-label">Distance <span><i>W</i><sub>1</sub> by iteration</span></p>
+                  <canvas class="pubviz-canvas pubviz-canvas--chart" data-pv="chart" role="img" aria-label="Coordinate-wise W1 distance between the walkers and an exact sample, on logarithmic axes: the NRALD curve falls below three times the two-sample floor earlier than the reversible one, and both then settle at the same level."></canvas>
+                </div>
+              </div>
+              <div class="demo-controls">
+                <button class="demo-button" type="button" data-pv-toggle aria-label="Play the animation">Play</button>
+                <button class="demo-button demo-button--quiet" type="button" data-pv-restart>Restart</button>
+                <span class="demo-time" data-pv-status aria-hidden="true"></span>
+              </div>
+              <p class="demo-readout" data-pv-readout aria-live="polite"></p>
+              <figcaption>The ball experiment of Section&nbsp;7.2.1 of the paper, computed live in your browser with 2,000 walkers (the paper uses 5,000). The target is a correlated ℓ<sup>1</sup>-Laplace density restricted to a ball of radius 1/2 in three dimensions; its potential is not differentiable on three planes through the centre. Both samplers take projected steps of size 5&nbsp;×&nbsp;10<sup>−4</sup> from the same boundary point (circle) with the same random numbers, and NRALD adds the circulation <i>J<sub>s</sub></i>(<i>x</i>)<i>v</i>&nbsp;=&nbsp;<i>s</i>&#8202;<i>x</i>&nbsp;×&nbsp;<i>v</i>. The panels show the first two coordinates over the exact marginal density (shaded). The chart shows the <i>W</i><sub>1</sub> distance to an exact sample, coordinate by coordinate and averaged, with the two-sample floor (dotted) and 3&nbsp;×&nbsp;floor (dashed). With 5,000 walkers and averaged over eight runs, the paper reports 469 iterations until the distance stays below 3&nbsp;×&nbsp;floor without circulation and 253 with <i>s</i>&nbsp;=&nbsp;16.</figcaption>
+            </figure>
           </div>
         </li>
 
@@ -292,6 +317,31 @@
                 </div>
               </details>
             </div>
+            <!-- Animation drawn by pubviz.js (scene "pnsgld"). To remove it, delete this figure. -->
+            <figure class="pubviz" data-pubviz="pnsgld" hidden>
+              <div class="pubviz-grid pubviz-grid--split">
+                <div class="pubviz-cell pubviz-cell--wide">
+                  <p class="demo-label">Three samplers <span>same start, same noise</span></p>
+                  <canvas class="pubviz-canvas pubviz-canvas--lanes" data-pv="lanes" role="img" aria-label="Three lanes of particles started one unit to the right of a thin Gaussian target. The nonreversible sampler with the tuned skew coefficient reaches the target first, then the one with a equal to 1, then the reversible PSGLD."></canvas>
+                </div>
+                <div class="pubviz-cell pubviz-cell--wide">
+                  <p class="demo-label">Distance to target <span><i>W</i><sub>2</sub> by iteration</span></p>
+                  <canvas class="pubviz-canvas pubviz-canvas--chart" data-pv="chart" role="img" aria-label="Exact W2 distance to the penalized target on logarithmic axes for the three samplers, with a line at 0.05 and the iteration at which each first reaches it."></canvas>
+                </div>
+              </div>
+              <div class="demo-controls">
+                <button class="demo-button" type="button" data-pv-toggle aria-label="Play the animation">Play</button>
+                <button class="demo-button demo-button--quiet" type="button" data-pv-restart>Restart</button>
+                <div class="pubviz-seg" role="group" aria-label="Penalty parameter delta">
+                  <button type="button" data-pv-choice="0.1" aria-pressed="false"><i>δ</i>&nbsp;=&nbsp;0.1</button>
+                  <button type="button" data-pv-choice="0.05" aria-pressed="false">0.05</button>
+                  <button type="button" data-pv-choice="0.02" aria-pressed="true">0.02</button>
+                </div>
+                <span class="demo-time" data-pv-status aria-hidden="true"></span>
+              </div>
+              <p class="demo-readout" data-pv-readout aria-live="polite"></p>
+              <figcaption>The quadratic example behind Table&nbsp;5 of the paper. The penalized target is Gaussian with curvature 1 along the constraint and Λ<sub><i>δ</i></sub>&nbsp;=&nbsp;1&nbsp;+&nbsp;2/<i>δ</i> across it, so a smaller <i>δ</i> makes it thinner (dashed ellipse: two standard deviations; the vertical axis is not to scale). Each lane follows 260 particles of the Euler chain with stochastic gradients, started one unit away along the constraint and run with the paper's step sizes; the vertical line marks their mean. The chart shows the exact <i>W</i><sub>2</sub> distance to the penalized target, from the Gaussian mean and covariance recursion, and the iterations at which it first reaches 0.05 are those of Table&nbsp;5. For PSGLD this number grows roughly like 1/<i>δ</i>, while with the tuned skew coefficient <i>a<sub>δ</sub></i> it stays near 75: at <i>δ</i>&nbsp;=&nbsp;0.0005 the paper reports 38,315 iterations for PSGLD and 76 with <i>a<sub>δ</sub></i>.</figcaption>
+            </figure>
           </div>
         </li>
 
@@ -326,6 +376,30 @@
                 </div>
               </details>
             </div>
+            <!-- Animation drawn by pubviz.js (scene "hfhr"). To remove it, delete this figure. -->
+            <figure class="pubviz" data-pubviz="hfhr" hidden>
+              <div class="pubviz-grid pubviz-grid--three">
+                <div class="pubviz-cell">
+                  <p class="demo-label">Overdamped <span>Langevin</span></p>
+                  <canvas class="pubviz-canvas" data-pv="old" role="img" aria-label="Running time averages of 80 overdamped Langevin chains, spread around the true mean zero and narrowing slowly over time."></canvas>
+                </div>
+                <div class="pubviz-cell">
+                  <p class="demo-label demo-label--nonrev">HFHR <span><i>α</i> = <i>β</i> = 1</span></p>
+                  <canvas class="pubviz-canvas" data-pv="hfhr" role="img" aria-label="Running time averages of 80 HFHR chains driven by the same noise, narrowing around zero faster than the overdamped ones."></canvas>
+                </div>
+                <div class="pubviz-cell pubviz-cell--wide">
+                  <p class="demo-label">Outside ±0.25 <span>share of chains</span></p>
+                  <canvas class="pubviz-canvas pubviz-canvas--chart" data-pv="chart" role="img" aria-label="Share of 2000 chains whose time average is more than 0.25 from the true mean, on a logarithmic scale against time; the HFHR curve falls faster."></canvas>
+                </div>
+              </div>
+              <div class="demo-controls">
+                <button class="demo-button" type="button" data-pv-toggle aria-label="Play the animation">Play</button>
+                <button class="demo-button demo-button--quiet" type="button" data-pv-restart>Restart</button>
+                <span class="demo-time" data-pv-status aria-hidden="true"></span>
+              </div>
+              <p class="demo-readout" data-pv-readout aria-live="polite"></p>
+              <figcaption>An illustration on a standard normal target, not an experiment from the paper. Two thousand chains of each dynamics start in equilibrium and share their noise. The lines are the running time averages of <i>θ</i> for 80 of them against time <i>t</i>, and the chart shows the share of all 2,000 whose average is more than 0.25 from the true mean 0, on a log scale. A larger rate function means that such deviations of the empirical measure become rare faster. The paper proves that when min(<i>α</i>,&nbsp;<i>β</i>)&nbsp;≥&nbsp;1 the rate function of the Hessian-free high-resolution (HFHR) dynamics is at least that of overdamped Langevin (Corollary&nbsp;3.3); here <i>α</i>&nbsp;=&nbsp;<i>β</i>&nbsp;=&nbsp;1, with Euler–Maruyama steps of size 0.01.</figcaption>
+            </figure>
           </div>
         </li>
 
@@ -361,6 +435,30 @@
                 </div>
               </details>
             </div>
+            <!-- Animation drawn by pubviz.js (scene "weather"). To remove it, delete this figure. -->
+            <figure class="pubviz" data-pubviz="weather" hidden>
+              <div class="pubviz-grid pubviz-grid--three">
+                <div class="pubviz-cell">
+                  <p class="demo-label">Low volatility <span>1.5 °C a day</span></p>
+                  <canvas class="pubviz-canvas" data-pv="lo" role="img" aria-label="Thirty simulated paths of daily mean temperature over a winter month at low volatility, below the 18 degree base line, with the heating degree days of one month shaded."></canvas>
+                </div>
+                <div class="pubviz-cell">
+                  <p class="demo-label demo-label--nonrev">High volatility <span>3 °C a day</span></p>
+                  <canvas class="pubviz-canvas" data-pv="hi" role="img" aria-label="Thirty simulated temperature paths at high volatility, spreading much wider around the same seasonal mean."></canvas>
+                </div>
+                <div class="pubviz-cell pubviz-cell--wide">
+                  <p class="demo-label">Heating degree days <span>in the month</span></p>
+                  <canvas class="pubviz-canvas pubviz-canvas--chart" data-pv="hist" role="img" aria-label="Distributions of the month's heating degree days at low and high volatility, with the strike of the call option marked; the high-volatility distribution is twice as wide."></canvas>
+                </div>
+              </div>
+              <div class="demo-controls">
+                <button class="demo-button" type="button" data-pv-toggle aria-label="Play the animation">Play</button>
+                <button class="demo-button demo-button--quiet" type="button" data-pv-restart>Restart</button>
+                <span class="demo-time" data-pv-status aria-hidden="true"></span>
+              </div>
+              <p class="demo-readout" data-pv-readout aria-live="polite"></p>
+              <figcaption>An illustration with made-up numbers, not a result from the paper. Daily mean temperatures in a 31-day winter month revert to a seasonal mean (dotted), with a volatility known only to lie between 1.5&nbsp;°C and 3&nbsp;°C a day. The panels show 30 simulated months at each bound, with the heating degree days of one month shaded. The chart shows the month's index <i>H</i>&nbsp;=&nbsp;Σ&#8202;max(18&nbsp;−&nbsp;<i>T<sub>i</sub></i>,&nbsp;0) from 4,000 simulated months at each bound, and the strike <i>K</i> of a call paying max(<i>H</i>&nbsp;−&nbsp;<i>K</i>,&nbsp;0). Under volatility uncertainty, the price given by a G-expectation is the largest expected payoff over all volatility scenarios; for this convex payoff it is reached when the volatility stays at its upper bound. The paper derives analytic upper bounds for such prices and has no numerical example.</figcaption>
+            </figure>
           </div>
         </li>
 

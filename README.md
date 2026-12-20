@@ -10,6 +10,7 @@ pervez-ali-website/
 ├── styles.css      Colours, fonts and layout. Rarely needs changes.
 ├── script.js       Small extras: phone menu, Copy buttons, CV button.
 ├── demo.js         The interactive sampler demo in the Research section.
+├── pubviz.js       The small animation under each publication.
 ├── README.md       This guide.
 └── assets/
     ├── images/     Your photo (when added), icons, sharing image, artwork.
@@ -282,6 +283,30 @@ number of points, starting point, run length) are listed at the top of
 a snapshot, `assets/images/langevin-demo.png`, instead. To remove the demo,
 delete the block between `INTERACTIVE DEMO` and `END OF DEMO` in `index.html`
 and the `demo.js` line near the top of that file.
+
+**The animations under the publications.** Each paper in the Publications
+section ends with a short animation, drawn by `pubviz.js`:
+
+- *Accelerating Non-Smooth and Heavy-Tailed Sampling*: the ball experiment of
+  Section 7.2.1 (reversible versus NRALD with s = 16), run live with 2,000
+  walkers instead of the paper's 5,000.
+- *Penalized Nonreversible Langevin*: the quadratic example behind Table 5; the
+  iteration counts it shows for δ = 0.1, 0.05 and 0.02 are those of the table.
+- *Accelerating Langevin Monte Carlo Sampling*: an illustration on a standard
+  normal target (overdamped Langevin versus HFHR), not an experiment from the
+  paper.
+- *Weather derivatives*: an illustration with made-up numbers; the paper has no
+  numerical example.
+
+Each figure says this in its caption. Like the research demo, an animation
+starts when it scrolls into view (for visitors who reduce motion it shows the
+end state instead), pauses when it scrolls away and stops after one run. The
+settings of each are listed at the top of its part of `pubviz.js`; if you change
+them, update the figure's caption in `index.html`. The figures are hidden
+without JavaScript and in print. To remove one, delete its
+`<figure class="pubviz" …> … </figure>` block (marked by a comment) in
+`index.html`. When you add a new paper, it gets no animation unless one is
+written for it.
 
 ---
 
